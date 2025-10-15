@@ -1,0 +1,303 @@
+:root {
+    --primary-pink: #FF69B4;
+    --secondary-pink: #FFC0CB;
+    --dark-pink-error: #CC3399;
+    --black-heart: #000000;
+    --font-cursive: 'Parisienne', cursive;
+    /* NOVA COR DESTAQUE */
+    --vibrant-red: #ee0430; 
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--secondary-pink), #FFFFFF);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* ------------------ FASE 1: CADEADO ------------------ */
+/* (CÓDIGO INALTERADO AQUI) */
+
+#lock-container {
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background-color: rgba(255, 255, 255, 0.9);
+    z-index: 20;
+    transition: opacity 1s ease-out;
+    position: relative;
+    width: 320px;
+}
+
+#padlock {
+    position: relative;
+    z-index: 10;
+}
+
+#lock-icon {
+    font-size: 6em;
+    color: var(--black-heart);
+    cursor: pointer;
+    animation: pulse-glow 2s infinite alternate;
+    transition: transform 0.3s ease, color 0.5s ease;
+}
+
+@keyframes pulse-glow {
+    from { text-shadow: 0 0 10px var(--primary-pink); }
+    to { text-shadow: 0 0 20px var(--primary-pink), 0 0 5px var(--secondary-pink); }
+}
+
+.lock-message {
+    margin: 15px 0 20px;
+    font-size: 1.2em;
+    color: #555;
+}
+
+#password-wrapper { position: relative; display: inline-block; margin-bottom: 20px; }
+
+#password-input {
+    padding: 10px 15px;
+    border: 2px solid var(--primary-pink);
+    border-radius: 8px;
+    width: 180px;
+    text-align: center;
+    font-size: 1.1em;
+    letter-spacing: 2px;
+    outline: none;
+    transition: border-color 0.3s;
+    padding-right: 40px;
+}
+
+#password-input:focus {
+    border-color: var(--dark-pink-error);
+    box-shadow: 0 0 8px rgba(204, 51, 153, 0.4);
+}
+
+#toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #888;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+
+#toggle-password:hover { color: var(--primary-pink); }
+
+#submit-button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-pink);
+    color: white;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#submit-button:hover {
+    background-color: #E0509C;
+    transform: translateY(-1px);
+}
+
+/* Feedback de Erro */
+#feedback-text {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--dark-pink-error);
+    margin-top: 15px;
+    min-height: 1.5em;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Shake */
+#padlock.shake { animation: shake-animation 0.5s; }
+@keyframes shake-animation {
+    0%,100%{ transform: translateX(0); }
+    20%,60%{ transform: translateX(-10px); }
+    40%,80%{ transform: translateX(10px); }
+}
+
+/* Corações do cadeado */
+#lock-particles-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+
+.heart-particle-lock { position: absolute; font-size: 1.2em; color: var(--secondary-pink); opacity: 0; animation: particle-float 5s infinite ease-out; }
+@keyframes particle-float {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+/* ------------------ FASE 2: PORTAL DO AMOR ------------------ */
+
+#love-portal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+    background: linear-gradient(135deg, var(--secondary-pink), #FFFFFF);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 11s ease-in-out;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+#love-portal.active { opacity: 1; pointer-events: auto; }
+
+.love-portal-content {
+    width: 90%;
+    max-width: 900px;
+    padding: 40px 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    overflow: visible;
+    z-index: 11;
+}
+
+#love-letter { position: relative; overflow: hidden; z-index: 1; }
+
+/* MUDANÇA 1: Título "Para Meu Amor" */
+#love-letter h1 {
+    font-family: var(--font-cursive);
+    font-size: 3em;
+    color: var(--vibrant-red); /* COR ALTERADA */
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px var(--secondary-pink);
+}
+
+.letter-paragraph {
+    font-size: 1.1em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    padding: 10px;
+    text-align: left;
+    transition: opacity 2s ease-in;
+    position: relative;
+    z-index: 2;
+    background-color: transparent;
+}
+
+/* MUDANÇA 2: Último parágrafo (texto da carta) */
+.final-paragraph {
+    font-weight: bold;
+    color: var(--vibrant-red); /* COR ALTERADA */
+    margin-top: 40px;
+    border-top: 1px dashed var(--secondary-pink);
+    padding-top: 20px;
+    position: relative; 
+    padding-bottom: 40px;
+    font-size: 1.2em; /* Tamanho ligeiramente maior para o texto final */
+}
+
+/* MUDANÇA 3: Assinatura ("Para sempre sua.") */
+.final-paragraph::after {
+    content: "Para sempre sua.";
+    font-family: var(--font-cursive);
+    font-size: 2.5em; /* Tamanho AUMENTADO conforme solicitado */
+    color: var(--vibrant-red); /* COR ALTERADA */
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    opacity: 0;
+    animation: fade-in-up 2s ease-out 9s 1 forwards; 
+}
+
+@keyframes fade-in-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* -- ANIMAÇÃO FOFINHA EXTRA 2: EXPLOSÃO DE CORAÇÃO NO RODAPÉ -- */
+
+.love-portal-content::after {
+    content: "\2764 \2764 \2764"; 
+    font-family: Arial, sans-serif;
+    position: absolute;
+    bottom: 0px; 
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2em;
+    color: var(--vibrant-red); /* COR ALTERADA */
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#love-portal.active .love-portal-content::after {
+    animation: final-heart-burst 1.5s ease-out 10s 1 forwards; 
+}
+
+@keyframes final-heart-burst {
+    0% { transform: translateX(-50%) scale(0.5); opacity: 0; text-shadow: none; }
+    50% { transform: translateX(-50%) scale(1.5); opacity: 1; color: var(--vibrant-red); text-shadow: 0 0 10px var(--secondary-pink); }
+    100% { transform: translateX(-50%) scale(1.0); opacity: 0.8; color: var(--vibrant-red); text-shadow: 0 0 5px var(--secondary-pink); }
+}
+
+
+/* Music player */
+#music-player { margin-bottom: 40px; text-align: center; }
+#music-player p { font-style: italic; color: #777; margin-top: 10px; }
+#youtube-embed { max-width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; }
+
+/* --------------- CORAÇÕES EM TELA CHEIA (agora em relação ao body) --------------- */
+/* (CÓDIGO INALTERADO AQUI) */
+
+.side-hearts {
+    display: none; 
+}
+
+.heart-particle-portal {
+    position: absolute; 
+    font-size: 1.3em;
+    color: var(--secondary-pink);
+    opacity: 0;
+    animation: portal-side-float 7s infinite ease-in-out;
+    pointer-events: none;
+    will-change: transform, opacity;
+    z-index: 5;
+}
+
+@keyframes portal-side-float {
+    0% { transform: translateY(110vh) translateX(0) scale(0.7); opacity: 0; }
+    10% { opacity: 0.5; }
+    50% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) translateX(var(--random-x, 0px)) scale(1.0); opacity: 0; }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    #lock-container { padding: 20px; width: 280px; }
+    #lock-icon { font-size: 4em; }
+    #password-input { width: 150px; font-size: 1.2em; padding-right: 35px; }
+    #toggle-password { right: 5px; font-size: 0.8em; }
+    .love-portal-content { padding: 20px 10px; width: 95%; }
+    #love-letter h1 { font-size: 2em; }
+    .letter-paragraph { font-size: 1em; }
+    
+    /* Ajusta o tamanho da assinatura para telas menores */
+    .final-paragraph::after { font-size: 1.8em; } /* Mantido um tamanho grande, mas adaptado */
+}

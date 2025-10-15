@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Para o Meu Amor - 2 Meses</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="lock-container">
+        <div id="lock-particles-container"></div>
+
+        <div id="padlock">
+            <i class="fas fa-heart" id="lock-icon"></i>
+            <p class="lock-message" id="main-message">Digite a data especial...</p>
+
+            <div id="password-wrapper">
+                <input type="password" id="password-input" maxlength="8" placeholder="" autocomplete="off">
+                <i class="fas fa-eye-slash" id="toggle-password"></i>
+            </div>
+
+            <button id="submit-button">Abrir</button>
+
+            <div id="error-feedback">
+                <p id="feedback-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="love-portal">
+        <div class="love-portal-content">
+            <div id="music-player">
+                <iframe id="youtube-embed"
+                    src="https://www.youtube.com/embed/J5F9bPTm1xM?enablejsapi=1&autoplay=0&controls=1"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+                <p>Ouvindo: Turning Page - Sleeping at Last</p>
+            </div>
+
+            <div id="love-letter">
+                <h1>Para Meu Amor</h1>
+                <p class="letter-paragraph" id="p1" style="opacity: 0;">Amor da minha vida, Eu nem sei exatamente por onde começar, porque falar sobre o que sinto por você parece impossível colocar em palavras. Mas vou tentar porque você merece saber o quanto significa tudo que temos. Desde que você entrou na minha vida tudo ganhou sentido e eu fico me perguntando onde você esteve esse tempo todo.</p>
+                <p class="letter-paragraph" id="p2" style="opacity: 0;">Eu amo tudo em você, esse jeito engraçadinho que me faz rir e me tira do sério na mesma velocidade, amo a forma como você me faz sentir única, como se eu fosse a pessoa mais importante do mundo pra você, e isso me deixa completamente in loved e ao mesmo tempo me assusta um pouco pois não é novidade que tenho medo de te perder, um medo que mostra o quanto eu te amo de verdade.</p>
+                <p class="letter-paragraph" id="p3" style="opacity: 0;">Você é meu porto seguro, minha paz. Tudo faz sentido contigo, e as coisas pequenas que você faz, os gestos, o cuidado, o carinho, me fazem perceber que eu nunca estive tão certa de algo na vida. Você é meu tudo, meu presente e meu futuro, e eu não consigo imaginar meus dias sem você mais.</p>
+                <p class="letter-paragraph" id="p4" style="opacity: 0;">Quero que saiba que cada momento com você é guardado com carinho no meu coração e em minha memória, existem alguns estudos que apontam que o cérebro ainda permanece ativo por alguns minutos depois da morte, e que nesse breve intervalo, as pessoas podem ver um ‘trailer’ da própria vida passando diante dos seus olhos. Eu não sei o quanto disso é ciência e onde exatamente começa a poesia, mas sei que se um dia isso acontecer comigo, quero que todos os meus dez minutos sejam feitos só de lembranças ao seu lado. Quero que cada fração de segundo se resuma a você e nossa história de amor. Porque se eu pudesse reviver uma única coisa, se me restasse um último vislumbre de toda a minha existência... eu escolheria me apaixonar por você mais uma vez.</p>
+                <p class="letter-paragraph final-paragraph" id="p5" style="opacity: 0;">Eu te amo do fundo do meu coração. Amo você por ser quem você é, por me fazer feliz sem esforço, por me mostrar todos os dias o quanto a vida pode ser leve e linda quando estamos juntos. Eu quero cuidar de você, rir com você, sonhar com você e, acima de tudo, estar ao seu lado em todos os momentos que Deus nos permitir. Obrigada por ser meu amor, meu amigo, meu porto seguro, minha alegria. Obrigada por ser você, simplesmente você, que já é tudo e muito mais do que eu poderia sonhar. Eu te amo.</p>
+            </div>
+
+            <div id="side-hearts-left" class="side-hearts"></div>
+            <div id="side-hearts-right" class="side-hearts"></div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
